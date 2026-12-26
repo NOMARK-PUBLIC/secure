@@ -1,0 +1,8 @@
+# The hook authenticates the release and its build inputs as raw bytes.
+package.json text eol=lf
+tsconfig.json text eol=lf
+src/**/*.ts text eol=lf
+patterns/**/*.json text eol=lf
+scripts/build-dispatch-runtime.cjs text eol=lf
+runtime/dispatch.cjs text eol=lf
+runtime/dispatch-manifest.json text eol=lf

@@ -1,0 +1,47 @@
+{
+  "name": "@nomark-ai/secure",
+  "version": "0.2.0",
+  "description": "NOMARK Secure — the NOMARK security plane. Injection classification, secrets egress redaction, tool-call policy, and hook adapters for the Claude Code harness, plus a standalone zero-harness CLI (init|scan|redact|policy|doctor).",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NOMARK-PUBLIC/secure.git",
+    "directory": "packages/secure"
+  },
+  "author": "NOMARK",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "nomark-secure": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "patterns",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup && tsup src/cli.ts --format esm,cjs --target es2022 --out-dir dist --clean=false --shims",
+    "test": "vitest run --exclude '**/*.test.cjs'",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "tsup": "^8.0.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.5.0",
+    "vitest": "^4.1.10"
+  }
+}

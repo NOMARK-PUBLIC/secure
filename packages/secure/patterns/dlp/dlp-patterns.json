@@ -1,0 +1,49 @@
+{
+  "_doc": "Default DLP pattern library (F-074 SEC-US-007). Versioned DATA — updatable without a code release. Each rule: { id, class, regex, flags, validate? }. `class` must be declared in data-classes.default.json. `validate` names a guard resolved in patterns.ts (currently: luhn). severity is implicit: a class-tagged match is a detection.",
+  "version": 2,
+  "rules": [
+    {
+      "id": "pii-email",
+      "class": "pii",
+      "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+      "flags": "g"
+    },
+    {
+      "id": "pii-phone",
+      "class": "pii",
+      "regex": "(?<!\\d)(?:\\+?1[-.\\s]?)?\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4}(?!\\d)",
+      "flags": "g"
+    },
+    {
+      "id": "pii-ssn",
+      "class": "pii",
+      "regex": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+      "flags": "g"
+    },
+    {
+      "id": "pii-ipv4",
+      "class": "pii",
+      "regex": "\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b",
+      "flags": "g"
+    },
+    {
+      "id": "pci-card",
+      "class": "pci",
+      "regex": "(?<![\\w.-])\\d{13,16}(?![\\w.-])",
+      "flags": "g",
+      "validate": "luhn-card"
+    },
+    {
+      "id": "ent-internal-host",
+      "class": "internal",
+      "regex": "\\b[a-z0-9][a-z0-9-]*\\.(?:internal|corp|intranet|local)\\b",
+      "flags": "gi"
+    },
+    {
+      "id": "ent-employee-id",
+      "class": "confidential",
+      "regex": "\\bEMP-\\d{4,6}\\b",
+      "flags": "g"
+    }
+  ]
+}

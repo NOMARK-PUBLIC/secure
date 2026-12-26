@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "note": "Observable facts about the ARTEX autonomous penetration agent, read from the public jiwoochris/artex-global source at commit 06b36d7. Identifiers and behaviours only; no rule text or code from that repository. Static identifiers are compile-time or runtime changeable by an operator: a miss never means absence.",
+  "user_agents": [
+    {
+      "id": "artex-enrich",
+      "match": "prefix",
+      "value": "artex-enrich/",
+      "direction": "inbound",
+      "severity": "high",
+      "evidence": "enrich/enrich.go:233",
+      "caveat": "The prober that sends it is built but never invoked at 06b36d7, so a miss is expected."
+    },
+    {
+      "id": "artex-api-recon",
+      "match": "contains",
+      "value": "spa-api-recon",
+      "direction": "inbound",
+      "severity": "high",
+      "evidence": "skills/api-recon/scripts/harvest_static.py:23, skills/api-recon/scripts/spider_mpa.py:22",
+      "caveat": "Sent by the bundled recon skill's scripts, not by the agent core."
+    },
+    {
+      "id": "artex-selfupdate",
+      "match": "exact",
+      "value": "artex-selfupdate",
+      "direction": "egress",
+      "severity": "medium",
+      "evidence": "selfupdate/github.go:101, selfupdate/stage.go:227",
+      "caveat": "Travels inside TLS; visible only in a TLS-inspecting egress log."
+    }
+  ],
+  "correlations": {
+    "persistence_after_denial": {
+      "window_s": 600,
+      "min_denials": 5,
+      "min_requests_after": 10,
+      "min_distinct_targets_after": 5,
+      "denial_statuses": [401, 403, 429],
+      "evidence": "agent/worker.go:234 (the worker is told to keep trying bypass variants after a block); guard/guard.go:152-171 (output matching 403, 429, captcha and similar is classed as blocked so the planner changes approach)",
+      "calibration": "uncalibrated defaults; tune against your own traffic"
+    },
+    "bundle_sweep": {
+      "window_s": 120,
+      "min_distinct_scripts": 25,
+      "evidence": "skills/api-recon/scripts/harvest_static.py:1-17 (downloads every lazily loaded script chunk named in the manifest, including routes never navigated to)",
+      "calibration": "uncalibrated defaults; tune against your own traffic"
+    }
+  },
+  "host": {
+    "server_port": 8787,
+    "proxy_port": 8788,
+    "ca_filename": "mitmproxy-ca-cert.pem",
+    "data_paths": ["traffic/_ca/mitmproxy-ca-cert.pem", "traffic/_index/index.sqlite"],
+    "proxy_env_names": ["HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY", "all_proxy"],
+    "ca_env_names": ["SSL_CERT_FILE", "CURL_CA_BUNDLE", "REQUESTS_CA_BUNDLE", "GIT_SSL_CAINFO", "NODE_EXTRA_CA_CERTS"],
+    "evidence": "cmd/artex/main.go:55-57 (default listen and proxy addresses); agent/worker.go:204-224 (variables injected into worker subprocesses); traffic/traffic.go:177,189,355 and server/manager.go:389 (certificate and index locations under the data directory's traffic folder)"
+  }
+}

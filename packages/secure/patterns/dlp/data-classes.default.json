@@ -1,0 +1,13 @@
+{
+  "_doc": "Default data classification taxonomy (F-074 SEC-US-007). ORG-OVERRIDABLE data, never code: enterprises adopt their own classes by shipping .nomark/config/data-classes.json, merged over this base via mergeDataClasses(). Sensitivity lattice: none < low < moderate < high < critical.",
+  "version": 1,
+  "classes": [
+    { "id": "public", "label": "Public", "sensitivity": "none" },
+    { "id": "internal", "label": "Internal", "sensitivity": "low" },
+    { "id": "confidential", "label": "Confidential", "sensitivity": "moderate" },
+    { "id": "restricted", "label": "Restricted", "sensitivity": "high" },
+    { "id": "pii", "label": "Personally Identifiable Information", "sensitivity": "high" },
+    { "id": "phi", "label": "Protected Health Information", "sensitivity": "high" },
+    { "id": "pci", "label": "Payment Card Information", "sensitivity": "high" }
+  ]
+}

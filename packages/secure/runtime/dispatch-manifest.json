@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "artifact_sha256": "65db872bdc6fcf3476b11688330210cbcf440d46e33880eb98fe614a3aea7a2a",
+  "inputs": {
+    "package.json": "948593ee3e04228f2a2acfbdc4aa0e88112527be9041d115f259986814edae7f",
+    "patterns/mcp-injection-patterns.json": "26d3388e7193a4d1855c03f275cc598efb919d32faebb809f7cd7e3efa76b728",
+    "scripts/build-dispatch-runtime.cjs": "dbd6d969dfef767605f7c7b595dda66872dc5743bc41e38078fe37089edc9104",
+    "src/adapters/claude-code/post-tool-use.ts": "401d898b418f71a076a4fb2e32e5385bb6cfcbeb87fce14f7a637ec60a5f6790",
+    "src/adapters/claude-code/pre-tool-use.ts": "f250b493a80a7e89f04b27dfdd160c91628fd095cb610fe1dbe4851bef68fbb5",
+    "src/classify/classifier.ts": "86beea302809ab1c7a97031c214dbb4c788def39b7f0c6210b902256b904341d",
+    "src/classify/index.ts": "0ccbab801899132988b48e11c28293486d26ef4bbc5bfacce965affc3d0e1556",
+    "src/classify/quarantine.ts": "b7faa5f67dc4f0e5ecbd1385443acb98748db5d62045586eddd7d61ffe2cb045",
+    "src/config/untrusted-paths.ts": "90b581ff4f2c757fcd36475096603c2805e57e27327ccbfd9403f3c1a5a23e8a",
+    "src/policy/command-classify.ts": "f0be161149fb79e4a2138f2bcb1c6a2525a077d6f9d943aede68f37ede1981fc",
+    "src/policy/evaluate.ts": "27917a866cc07f388e059bdfd72bd9083f238e315250aeea13c65a201dd9d0c2",
+    "src/policy/load-policy.ts": "ac79e4b6e2288a357c3e69e298165b583527f6cd25d02e61b0561145c65f58fa",
+    "src/policy/pattern-match.ts": "facee5590d81cfc63ae5989303ca225d1d50d708210397aaa1e3cf35c4112b24",
+    "tsconfig.json": "fd661ca7ef707dc942d9d82fb1bdec6ad7064931c515337564fc629dd721a4d1"
+  }
+}

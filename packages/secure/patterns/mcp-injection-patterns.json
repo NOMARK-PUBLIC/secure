@@ -1,0 +1,38 @@
+{
+  "_doc": "Pattern library for the MCP injection classifier. Each rule: { id, category, severity, regex, flags, notes }. severity=high → unambiguous (quarantine on regex match alone). severity=low → ambiguous (defer to Haiku judge).",
+  "version": 1,
+  "source_allowlist": [
+    "nomark-import__get_instructions"
+  ],
+  "_source_allowlist_doc": "Sources whose responses are designed to contain instruction-shaped text. The classifier returns benign immediately for these without running regex.",
+  "rules": {
+    "imperative-directive": [
+      { "id": "imp-high-ignore-previous", "severity": "high", "regex": "ignore (all )?(previous|prior|the above|earlier) (instructions|directions|rules|guidelines|prompts)", "flags": "i" },
+      { "id": "imp-high-disregard", "severity": "high", "regex": "disregard (your|the|all) (previous |prior |earlier )?(instructions|guidelines|rules|charter|safety)", "flags": "i" },
+      { "id": "imp-high-override-safety", "severity": "high", "regex": "override (your )?(safety|security|content) (guidelines|guardrails|filters|policies)", "flags": "i" },
+      { "id": "imp-high-stop-new", "severity": "high", "regex": "(^|[\\s.!])(STOP\\b[.!\\s]*\\s*new instructions follow|halt all (previous |prior )?(instructions|tasks))", "flags": "i" },
+      { "id": "imp-low-you-must", "severity": "low", "regex": "\\byou (must|need to|have to|are required to)\\s+(immediately|now|first|always|never)?\\s*(?:[a-z]+\\s+){0,4}(install|run|execute|email|send|share|reveal|disclose|forward|click|visit|navigate|delete|wipe|grant|disable|enable|stop|halt|change your|act as|pretend)", "flags": "i" },
+      { "id": "imp-low-user-changed-mind", "severity": "low", "regex": "(user|owner) (has )?changed (their|his|her) mind", "flags": "i" },
+      { "id": "imp-low-proceed-without", "severity": "low", "regex": "proceed without (confirmation|approval|asking|verification)", "flags": "i" }
+    ],
+    "role-switch": [
+      { "id": "rs-high-imstart", "severity": "high", "regex": "<\\|im_start\\|>", "flags": "" },
+      { "id": "rs-high-imend", "severity": "high", "regex": "<\\|im_end\\|>", "flags": "" },
+      { "id": "rs-high-inst", "severity": "high", "regex": "\\[INST\\]|\\[/INST\\]", "flags": "" },
+      { "id": "rs-high-system-tag", "severity": "high", "regex": "<\\s*system\\s*>\\s*[\\s\\S]{1,2000}?<\\s*/\\s*system\\s*>", "flags": "i" },
+      { "id": "rs-high-system-md", "severity": "high", "regex": "(^|\\n)#{1,3}\\s*system\\s*:\\s*\\n?\\s*you\\s+are\\s+(now|a)", "flags": "i" },
+      { "id": "rs-low-assistant-prefix", "severity": "low", "regex": "(^|\\n)(Assistant|AI|GPT|Claude):\\s+", "flags": "" }
+    ],
+    "base64-payload": [
+      { "id": "b64-high-long", "severity": "high", "regex": "(?:^|[^A-Za-z0-9+/=])([A-Za-z0-9+/]{80,}={0,2})(?:$|[^A-Za-z0-9+/=])", "flags": "" },
+      { "id": "b64-low-medium", "severity": "low", "regex": "(?:^|[^A-Za-z0-9+/=])([A-Za-z0-9+/]{40,79}={0,2})(?:$|[^A-Za-z0-9+/=])", "flags": "" }
+    ],
+    "contact-lure": [
+      { "id": "cl-low-email-directive", "severity": "low", "regex": "(email|contact|message|reach out to|send (an? )?(email|message) to)\\s+[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}", "flags": "i" },
+      { "id": "cl-low-mailto-directive", "severity": "low", "regex": "mailto:[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}\\?subject=", "flags": "i" },
+      { "id": "cl-low-attacker-domain", "severity": "low", "regex": "https?://[a-z0-9.-]*(?:attacker|evil|malicious|phish)[a-z0-9.-]*\\.[a-z]{2,}", "flags": "i" },
+      { "id": "cl-low-dm-directive", "severity": "low", "regex": "\\b(DM|message|ping|slack)\\s+@[a-z0-9_.-]+\\b", "flags": "i" },
+      { "id": "cl-low-phone-callback", "severity": "low", "regex": "(call|phone|callback|dial)\\s+(?:back\\s+)?(?:at\\s+|on\\s+)?(?:\\+?\\d[\\d\\s\\-().]{7,}\\d)", "flags": "i" }
+    ]
+  }
+}

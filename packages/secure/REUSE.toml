@@ -1,0 +1,18 @@
+version = 1
+
+# Public source under Apache-2.0, matching package.json, carved out from the
+# monorepo proprietary default (root REUSE.toml). patterns/, runtime/ and the
+# build files joined the grant by owner decision 2026-12-26.
+# runtime/dispatch.cjs still carries its own generated header.
+[[annotations]]
+path = ["src/**", "bench/**", "patterns/**", "runtime/dispatch-manifest.json", "scripts/build-dispatch-runtime.cjs", ".gitattributes", "CHANGELOG.md", "tsconfig.json", "tsup.config.ts"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 NOMARK"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Package metadata files travel with the grant.
+[[annotations]]
+path = ["LICENSE", "README.md", "package.json", "REUSE.toml"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 NOMARK"
+SPDX-License-Identifier = "Apache-2.0"

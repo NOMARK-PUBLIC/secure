@@ -1,5 +1,15 @@
 # @nomark-ai/secure
 
+## 0.2.1
+
+### Patch Changes
+
+- The README now says Apache-2.0 covers the whole package, including the
+  bundled `patterns/` files, which matches package.json and REUSE.toml.
+- The README's first command now names the published package. The old command
+  named `nomark-secure`, which is the command inside the package and not a
+  package on npm.
+
 ## 0.2.0
 
 ### Minor Changes

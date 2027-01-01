@@ -270,7 +270,7 @@ describe("preconditions refuse and change nothing", () => {
   it("refuses a ledger with a flipped record", () => {
     const root = seed()
     const lp = memoryLedgerPath(root)
-    writeFileSync(lp, readFileSync(lp, "utf8").replace("2026", "2027"))
+    writeFileSync(lp, readFileSync(lp, "utf8").replace('"ts":"2', '"ts":"3'))
     const key = bytes(memoryKeyPath(root))
     const ledger = bytes(lp)
     expect(rotate(root, "scheduled").ok).toBe(false)

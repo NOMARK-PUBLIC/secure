@@ -1,6 +1,6 @@
 {
   "name": "@nomark-ai/secure",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "NOMARK Secure — the NOMARK security plane. Injection classification, secrets egress redaction, tool-call policy, and hook adapters for the Claude Code harness, plus a standalone zero-harness CLI (init|scan|redact|policy|doctor).",
   "license": "Apache-2.0",
   "repository": {

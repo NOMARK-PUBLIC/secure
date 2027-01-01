@@ -5,7 +5,7 @@ egress redaction, tool-call policy, and hook adapters for the Claude Code
 harness, plus a standalone zero-harness CLI (`init|scan|redact|policy|doctor|defend`).
 
 ```sh
-npx nomark-secure doctor
+npx @nomark-ai/secure doctor
 ```
 
 ## Surfaces
@@ -172,10 +172,8 @@ Limits, stated plainly:
 
 ## Licence
 
-Apache-2.0 — see [LICENSE](./LICENSE). The grant covers this package's
-`src/` and `bench/` source. The bundled `patterns/` data files are **not**
-covered by this grant; they remain proprietary to NOMARK and are distributed
-in the npm tarball under their own terms pending an owner decision.
+Apache-2.0, see [LICENSE](./LICENSE). The licence covers the whole package,
+including the bundled `patterns/` data files.
 
 Trademarks: the Apache-2.0 licence grants rights only to the licensed copyright
 and associated patent rights. No licence is granted to use the NOMARK name,
